@@ -84,7 +84,7 @@ function CommandIcon({ iconKey }: { iconKey: IconKey }) {
 
 export function CommandPalette({
   open,
-  hasEventsSection = true,
+  hasEventsSection = false,
   onClose,
   onSelectTheme,
 }: CommandPaletteProps) {
@@ -120,53 +120,53 @@ export function CommandPalette({
     const pageJumps: CommandAction[] = [
       {
         id: "page-home",
-        group: "Pages",
-        title: "01 · Home Overview",
-        subtitle: "Main portfolio overview & live metrics",
+        group: "Navigation",
+        title: "Overview",
+        subtitle: "Portfolio home, flagship platforms & archive",
         iconKey: "compass",
         kind: { type: "route", href: "/" },
       },
       {
         id: "page-work",
-        group: "Pages",
-        title: "02 · Selected Work & Case Studies",
-        subtitle: "Dedicated projects index (/work)",
+        group: "Navigation",
+        title: "Selected Work & Archive",
+        subtitle: "All flagship platforms & engineering case studies (/work)",
         iconKey: "compass",
         kind: { type: "route", href: "/work" },
       },
-      ...(hasEventsSection
-        ? [
-            {
-              id: "page-field-notes",
-              group: "Pages",
-              title: "03 · Tech Events & Hackathons",
-              subtitle: "Developer hackathons, webinars & event gallery (/field-notes)",
-              iconKey: "camera" as const,
-              kind: { type: "route" as const, href: "/field-notes" },
-            },
-          ]
-        : []),
       {
         id: "page-stack",
-        group: "Pages",
-        title: `${hasEventsSection ? "04" : "03"} · Capabilities & Stack`,
+        group: "Navigation",
+        title: "Technical Stack & Principles",
         subtitle: "Next.js, Laravel 12, Flutter, Python & AI guardrails (/stack)",
         iconKey: "compass",
         kind: { type: "route", href: "/stack" },
       },
       {
         id: "page-journey",
-        group: "Pages",
-        title: `${hasEventsSection ? "05" : "04"} · Engineering Journey`,
+        group: "Navigation",
+        title: "Experience & Education",
         subtitle: "HindukushSoft internship, shipped apps & Air University (/journey)",
         iconKey: "compass",
         kind: { type: "route", href: "/journey" },
       },
+      ...(hasEventsSection
+        ? [
+            {
+              id: "page-field-notes",
+              group: "Navigation",
+              title: "Events & Hackathons",
+              subtitle: "Hackathons, webinars & event gallery (/field-notes)",
+              iconKey: "camera" as const,
+              kind: { type: "route" as const, href: "/field-notes" },
+            },
+          ]
+        : []),
       {
         id: "page-contact",
-        group: "Pages",
-        title: `${hasEventsSection ? "06" : "05"} · Contact & Dispatch`,
-        subtitle: "Send a direct message or copy email (/contact)",
+        group: "Navigation",
+        title: "Contact",
+        subtitle: "Get in touch directly (/contact)",
         iconKey: "compass",
         kind: { type: "route", href: "/contact" },
       },
@@ -174,60 +174,62 @@ export function CommandPalette({
 
     const projectActions: CommandAction[] = PROJECTS.map((p) => ({
       id: `case-${p.id}`,
-      group: "Project Case Study Pages",
-      title: `${p.index}. ${p.title}`,
-      subtitle: `${p.subtitle} (/work/${p.id})`,
+      group: p.tier === "flagship" ? "Flagship Platforms" : "Engineering Archive",
+      title: p.title,
+      subtitle: `${p.subtitle}`,
       iconKey: "layers",
       kind: { type: "route", href: `/work/${p.id}` },
     }));
 
-    const liveDeployments: CommandAction[] = PROJECTS.filter((p) => p.liveUrl).map((p) => ({
-      id: `live-${p.id}`,
-      group: "Live Cloud Deployments",
-      title: `Launch ${p.title} (Live App)`,
-      subtitle: p.liveUrl!,
-      iconKey: "globe",
-      kind: { type: "url", url: p.liveUrl! },
-    }));
+    const liveDeployments: CommandAction[] = PROJECTS.filter((p) => p.liveUrl).map(
+      (p) => ({
+        id: `live-${p.id}`,
+        group: "Live Deployments",
+        title: `Open ${p.title} Live App`,
+        subtitle: p.liveUrl!,
+        iconKey: "globe",
+        kind: { type: "url", url: p.liveUrl! },
+      })
+    );
 
     const quickActions: CommandAction[] = [
       {
         id: "copy-email",
-        group: "Direct Actions",
-        title: copiedEmail ? "Copied Hamdanaly651@gmail.com!" : `Copy Email (${PROFILE.email})`,
+        group: "Actions",
+        title: copiedEmail ? `Copied ${PROFILE.email}` : `Copy Email (${PROFILE.email})`,
         subtitle: "Direct inbox for full-stack & AI product roles",
         iconKey: copiedEmail ? "check" : "copy",
         kind: { type: "copy-email" },
       },
       {
         id: "open-github",
-        group: "Direct Actions",
-        title: "Open GitHub Profile (@Hamdanali3)",
-        subtitle: "Browse public repositories & commit history",
+        group: "Actions",
+        title: "Open GitHub (@Hamdanali3)",
+        subtitle: "Public repositories & commit history",
         iconKey: "git",
         kind: { type: "url", url: PROFILE.github },
       },
       {
-        id: "theme-dark",
-        group: "Appearance",
-        title: "Switch to Obsidian Dark Mode",
-        subtitle: "High-contrast dark palette",
-        iconKey: "moon",
-        kind: { type: "theme", choice: "dark" },
-      },
-      {
         id: "theme-light",
         group: "Appearance",
-        title: "Switch to Archival Paper Light Mode",
-        subtitle: "Warm editorial paper palette",
+        title: "Light Theme",
+        subtitle: "Clean alabaster studio light palette",
         iconKey: "sun",
         kind: { type: "theme", choice: "light" },
       },
       {
+        id: "theme-dark",
+        group: "Appearance",
+        title: "Dark Theme",
+        subtitle: "Obsidian carbon dark palette",
+        iconKey: "moon",
+        kind: { type: "theme", choice: "dark" },
+      },
+      {
         id: "theme-system",
         group: "Appearance",
-        title: "Follow System Color Scheme",
-        subtitle: "Sync automatically with OS setting",
+        title: "System Theme",
+        subtitle: "Match operating system preference",
         iconKey: "monitor",
         kind: { type: "theme", choice: "system" },
       },
@@ -283,7 +285,9 @@ export function CommandPalette({
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setSelectedIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0));
+      setSelectedIndex((prev) =>
+        filtered.length ? (prev + 1) % filtered.length : 0
+      );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setSelectedIndex((prev) =>
@@ -301,16 +305,15 @@ export function CommandPalette({
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby="cmd-palette-title"
       onKeyDown={handleKeyDown}
-      className="portfolio-dialog m-auto w-[min(92vw,640px)] rounded-2xl border border-strong bg-surface-1 p-0 text-ink shadow-2xl"
+      className="portfolio-dialog m-auto w-[min(92vw,600px)] rounded-2xl border border-strong bg-surface-1 p-0 text-ink shadow-2xl"
     >
-      <div className="flex flex-col max-h-[78vh]">
+      <div className="flex flex-col max-h-[76vh]">
         <h2 id="cmd-palette-title" className="sr-only">
-          Command Palette Navigation
+          Search Portfolio
         </h2>
 
-        {/* Search Input Bar */}
-        <div className="flex items-center gap-3 border-b border-hairline px-4 py-3">
-          <Search className="h-4 w-4 shrink-0 text-signal" />
+        <div className="flex items-center gap-3 border-b border-hairline px-4 py-3.5">
+          <Search className="h-4 w-4 shrink-0 text-ink-muted" />
           <input
             ref={inputRef}
             type="text"
@@ -319,24 +322,23 @@ export function CommandPalette({
               setQuery(e.target.value);
               setSelectedIndex(0);
             }}
-            placeholder="Jump to page, case study URL, live app, or switch theme..."
+            placeholder="Search projects, pages, live apps, or actions..."
             className="w-full bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={requestClose}
-            aria-label="Close command palette"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-hairline text-ink-muted hover:text-ink cursor-pointer"
+            aria-label="Close search"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline text-ink-muted hover:text-ink cursor-pointer"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        {/* Results */}
-        <div className="overflow-y-auto p-2 space-y-1">
+        <div className="overflow-y-auto p-2 space-y-0.5">
           {filtered.length === 0 ? (
-            <p className="py-10 text-center font-mono text-xs text-ink-muted">
-              No matching commands or pages for &ldquo;{query}&rdquo;.
+            <p className="py-10 text-center text-xs text-ink-muted">
+              No results found for &ldquo;{query}&rdquo;.
             </p>
           ) : (
             filtered.map((item, idx) => {
@@ -345,7 +347,7 @@ export function CommandPalette({
               return (
                 <React.Fragment key={item.id}>
                   {item.group !== prevGroup && (
-                    <div className="px-3 pt-2.5 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
+                    <div className="px-3 pt-2.5 pb-1 text-[11px] font-medium text-ink-muted">
                       {item.group}
                     </div>
                   )}
@@ -354,8 +356,10 @@ export function CommandPalette({
                     onMouseEnter={() => setSelectedIndex(idx)}
                     onClick={() => executeAction(item.kind)}
                     className={cn(
-                      "flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer",
-                      isSelected ? "bg-surface-2 text-ink" : "text-ink-secondary hover:bg-surface-2/60"
+                      "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors cursor-pointer",
+                      isSelected
+                        ? "bg-surface-2 text-ink"
+                        : "text-ink-secondary hover:bg-surface-2/60"
                     )}
                   >
                     <div className="flex items-center gap-3 min-w-0">
@@ -363,7 +367,7 @@ export function CommandPalette({
                         className={cn(
                           "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-hairline",
                           isSelected
-                            ? "bg-signal-fill text-white border-signal-fill"
+                            ? "bg-ink text-canvas border-ink"
                             : "bg-canvas text-ink-secondary"
                         )}
                       >
@@ -380,8 +384,10 @@ export function CommandPalette({
                     </div>
                     <ArrowUpRight
                       className={cn(
-                        "h-3.5 w-3.5 shrink-0 transition-transform duration-200",
-                        isSelected ? "text-signal translate-x-0.5 -translate-y-0.5" : "text-ink-muted/60"
+                        "h-3.5 w-3.5 shrink-0 transition-transform duration-150",
+                        isSelected
+                          ? "text-ink translate-x-0.5 -translate-y-0.5"
+                          : "text-ink-muted/50"
                       )}
                     />
                   </button>
@@ -391,14 +397,13 @@ export function CommandPalette({
           )}
         </div>
 
-        {/* Keyboard Legend Footer */}
-        <div className="flex items-center justify-between border-t border-hairline bg-canvas/50 px-4 py-2.5 font-mono text-[10px] text-ink-muted">
+        <div className="flex items-center justify-between border-t border-hairline bg-surface-2/40 px-4 py-2.5 font-mono text-[11px] text-ink-muted">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
-            <span>↵ Select</span>
-            <span>ESC Close</span>
+            <span>↵ Open</span>
+            <span>Esc Close</span>
           </div>
-          <span>HAMDAN ALI · FULL-STACK &amp; AI</span>
+          <span>{PROFILE.name}</span>
         </div>
       </div>
     </dialog>

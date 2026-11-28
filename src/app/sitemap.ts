@@ -3,7 +3,7 @@ import { PROJECTS } from "@/data/portfolio";
 import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-06T00:00:00.000Z");
+  const lastModified = new Date("2026-11-28T00:00:00.000Z");
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -19,12 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: absoluteUrl("/field-notes"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: absoluteUrl("/stack"),
       lastModified,
       changeFrequency: "monthly",
@@ -35,6 +29,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/field-notes"),
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
     },
     {
       url: absoluteUrl("/contact"),
@@ -48,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: absoluteUrl(`/work/${project.id}`),
     lastModified,
     changeFrequency: "monthly",
-    priority: project.featured ? 0.85 : 0.75,
+    priority: project.tier === "flagship" ? 0.9 : project.featured ? 0.85 : 0.75,
   }));
 
   return [...staticPages, ...projectPages];

@@ -2,10 +2,10 @@
 
 import React, { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Command, Monitor, Moon, Sun, SlidersHorizontal } from "lucide-react";
-import { Magnetic } from "@/components/ui/Magnetic";
+import { Menu, Monitor, Moon, Search, Sun, X } from "lucide-react";
+import { GitHubMark } from "@/components/ui/GitHubMark";
 import { cn } from "@/lib/utils";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { PROFILE } from "@/data/portfolio";
 
 export type ThemeChoice = "system" | "dark" | "light";
 
@@ -19,7 +19,6 @@ export type ActiveRouteId =
   | "/404";
 
 interface NavbarDockProps {
-  activeSection: string;
   activeRoute?: ActiveRouteId;
   hasEventsSection?: boolean;
   onOpenCommandPalette: () => void;
@@ -42,16 +41,16 @@ function getDarkSchemeServerSnapshot() {
 }
 
 export function NavbarDock({
-  activeSection,
   activeRoute = "/",
-  hasEventsSection = true,
+  hasEventsSection = false,
   onOpenCommandPalette,
   themeChoice,
   onSelectTheme,
 }: NavbarDockProps) {
   const [scrolled, setScrolled] = useState(false);
-  const [pktTime, setPktTime] = useState<string>("");
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   const systemIsDark = useSyncExternalStore(
     subscribeDarkScheme,
     getDarkSchemeSnapshot,
@@ -59,159 +58,109 @@ export function NavbarDock({
   );
 
   const navItems = useMemo(() => {
-    const items: {
-      id: string;
-      href: ActiveRouteId;
-      label: string;
-      count?: string;
-    }[] = [
-      { id: "overview", href: "/", label: "Overview" },
-      {
-        id: "work",
-        href: "/work",
-        label: "Work",
-        count: String(PROJECTS.length).padStart(2, "0"),
-      },
+    const items: { href: ActiveRouteId; label: string }[] = [
+      { href: "/", label: "Overview" },
+      { href: "/work", label: "Work" },
+      { href: "/stack", label: "Stack" },
+      { href: "/journey", label: "Experience" },
     ];
-    if (hasEventsSection) {
-      items.push({
-        id: "field-notes",
-        href: "/field-notes",
-        label: "Events",
-      });
+    if (hasEventsSection || activeRoute === "/field-notes") {
+      items.push({ href: "/field-notes", label: "Events" });
     }
-    items.push(
-      { id: "architecture", href: "/stack", label: "Stack" },
-      { id: "journey", href: "/journey", label: "Journey" },
-      { id: "contact", href: "/contact", label: "Contact" }
-    );
+    items.push({ href: "/contact", label: "Contact" });
     return items;
-  }, [hasEventsSection]);
+  }, [activeRoute, hasEventsSection]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const formatPkt = () => {
-      try {
-        const formatted = new Intl.DateTimeFormat("en-GB", {
-          timeZone: PROFILE.timezone,
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }).format(new Date());
-        setPktTime(`${formatted} PKT`);
-      } catch {
-        setPktTime("UTC+5");
-      }
-    };
-    const initTimer = setTimeout(formatPkt, 0);
-    const id = setInterval(formatPkt, 30000);
-    return () => {
-      clearTimeout(initTimer);
-      clearInterval(id);
-    };
-  }, []);
-
   return (
-    <header className="sticky top-0 z-50 w-full px-4 pt-3 sm:px-8">
-      <div
-        className={cn(
-          "mx-auto flex max-w-[1340px] items-center justify-between rounded-2xl border transition-all duration-300 px-3 sm:px-5",
-          scrolled
-            ? "py-2 border-hairline bg-elevated backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.16)]"
-            : "py-2.5 border-transparent bg-transparent"
-        )}
-      >
-        {/* Brand Identity + Live Timezone Status */}
-        <div className="flex items-center gap-3">
-          <Magnetic strength={0.18}>
-            <Link
-              href="/"
-              className="group flex min-h-11 items-center gap-2.5 focus:outline-none"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface-2 font-mono text-xs font-bold tracking-tight text-ink transition-colors duration-200 group-hover:border-signal-fill group-hover:bg-signal-fill group-hover:text-white">
-                {PROFILE.monogram}
-              </span>
-              <div className="flex flex-col">
-                <span className="name-kinetic-continuous text-sm font-bold tracking-[-0.02em] text-ink leading-none">
-                  HAMDAN ALI
-                </span>
-                <span className="mt-1 font-mono text-[10px] tracking-[0.12em] uppercase text-ink-muted leading-none">
-                  FULL-STACK · AI
-                </span>
-              </div>
-            </Link>
-          </Magnetic>
-
-          <div className="hidden xl:flex items-center gap-2 rounded-full border border-hairline bg-surface-1/80 px-3 py-1.5 ml-2">
-            <span className="relative flex h-2 w-2" aria-hidden="true">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-telemetry opacity-75 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-telemetry" />
+    <header
+      className={cn(
+        "sticky top-0 z-50 w-full transition-colors duration-200",
+        scrolled || mobileMenuOpen
+          ? "border-b border-hairline bg-elevated backdrop-blur-xl"
+          : "border-b border-transparent bg-canvas/70 backdrop-blur-md"
+      )}
+    >
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-8">
+        {/* Studio Brand */}
+        <Link
+          href="/"
+          onClick={() => setMobileMenuOpen(false)}
+          className="group flex items-center gap-2.5 focus:outline-none"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-mono text-xs font-semibold tracking-tight text-canvas transition-transform duration-200 group-hover:scale-[1.03]">
+            {PROFILE.monogram}
+          </span>
+          <div className="flex items-baseline gap-2">
+            <span className="text-sm font-semibold tracking-[-0.015em] text-ink">
+              {PROFILE.name}
             </span>
-            <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-ink-secondary tabular-nums">
-              ISB · {pktTime || "UTC+5"}
+            <span className="hidden lg:inline text-xs text-ink-muted">
+              Full-Stack &amp; AI
             </span>
           </div>
-        </div>
+        </Link>
 
-        {/* Center Multi-Page Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
+        {/* Desktop Primary Navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-1"
+        >
           {navItems.map((item) => {
-            const isActive =
-              activeRoute === "/"
-                ? activeSection === item.id
-                : activeRoute === item.href;
+            const isActive = activeRoute === item.href;
             return (
               <Link
-                key={item.id}
+                key={item.href}
                 href={item.href}
-                aria-current={activeRoute === item.href ? "page" : undefined}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex min-h-11 items-center rounded-full px-3.5 py-2 text-xs font-medium tracking-[-0.01em] transition-colors duration-200",
+                  "inline-flex h-9 items-center rounded-lg px-3 text-[13px] font-medium transition-colors duration-150",
                   isActive
-                    ? "border border-hairline bg-surface-2 text-ink"
-                    : "border border-transparent text-ink-secondary hover:text-ink"
+                    ? "bg-surface-2 text-ink"
+                    : "text-ink-secondary hover:bg-surface-2/60 hover:text-ink"
                 )}
               >
-                <span className="relative z-10 flex items-center gap-1.5">
-                  {item.label}
-                  {item.count && (
-                    <span className="font-mono text-[10px] text-signal tabular-nums">
-                      {item.count}
-                    </span>
-                  )}
-                </span>
+                {item.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Right Controls: Command Palette + Tri-State Theme */}
-        <div className="flex items-center gap-2 relative">
-          <Magnetic strength={0.16}>
-            <button
-              type="button"
-              onClick={onOpenCommandPalette}
-              aria-label="Command menu (Ctrl+K)"
-              className="flex min-h-11 items-center gap-2 rounded-xl border border-hairline bg-surface-1 px-3 py-2 text-xs font-medium text-ink-secondary transition-colors duration-200 hover:border-strong hover:text-ink cursor-pointer"
+        {/* Right Controls: Search (⌘K), Theme, GitHub, Mobile Menu */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            aria-label="Open command menu (Ctrl+K)"
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-hairline bg-surface-1 px-2.5 sm:px-3 text-xs text-ink-secondary transition-colors duration-150 hover:border-strong hover:text-ink cursor-pointer"
+          >
+            <Search className="h-3.5 w-3.5 text-ink-muted" />
+            <span className="hidden sm:inline">Search</span>
+            <kbd
+              aria-hidden="true"
+              className="hidden sm:inline rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted"
             >
-              <Command className="h-3.5 w-3.5 text-signal" />
-              <span>Command</span>
-              <kbd
-                aria-hidden="true"
-                className="hidden sm:inline rounded border border-hairline bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-ink-muted"
-              >
-                ⌘K
-              </kbd>
-            </button>
-          </Magnetic>
+              ⌘K
+            </kbd>
+          </button>
 
-          {/* Progressive-disclosure appearance surface exposing System / Light / Dark */}
+          <a
+            href={PROFILE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Hamdan Ali on GitHub"
+            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface-1 text-ink-secondary transition-colors duration-150 hover:border-strong hover:text-ink"
+          >
+            <GitHubMark className="h-4 w-4" />
+          </a>
+
+          {/* Theme Switcher */}
           <div className="relative">
             <button
               type="button"
@@ -219,14 +168,14 @@ export function NavbarDock({
               aria-expanded={themeMenuOpen}
               aria-haspopup="dialog"
               aria-label="Appearance settings"
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-hairline bg-surface-1 text-ink-secondary transition-colors duration-200 hover:border-strong hover:text-ink cursor-pointer"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface-1 text-ink-secondary transition-colors duration-150 hover:border-strong hover:text-ink cursor-pointer"
             >
               {themeChoice === "dark" ? (
                 <Moon className="h-4 w-4" />
               ) : themeChoice === "light" ? (
                 <Sun className="h-4 w-4" />
               ) : (
-                <SlidersHorizontal className="h-4 w-4" />
+                <Monitor className="h-4 w-4" />
               )}
             </button>
 
@@ -240,11 +189,8 @@ export function NavbarDock({
                 <div
                   role="dialog"
                   aria-label="Color scheme preference"
-                  className="absolute right-0 mt-2 z-50 w-56 rounded-2xl border border-hairline bg-surface-1 p-2 shadow-2xl"
+                  className="absolute right-0 mt-2 z-50 w-48 rounded-xl border border-hairline bg-surface-1 p-1.5 shadow-xl"
                 >
-                  <p className="px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted">
-                    Appearance Scheme
-                  </p>
                   {(
                     [
                       {
@@ -252,8 +198,8 @@ export function NavbarDock({
                         label: `System (${systemIsDark ? "Dark" : "Light"})`,
                         icon: Monitor,
                       },
-                      { id: "dark", label: "Obsidian Dark", icon: Moon },
-                      { id: "light", label: "Archival Paper", icon: Sun },
+                      { id: "light", label: "Light", icon: Sun },
+                      { id: "dark", label: "Dark", icon: Moon },
                     ] as const
                   ).map((opt) => {
                     const Icon = opt.icon;
@@ -267,14 +213,14 @@ export function NavbarDock({
                           setThemeMenuOpen(false);
                         }}
                         className={cn(
-                          "flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors cursor-pointer",
+                          "flex h-9 w-full items-center justify-between rounded-lg px-2.5 text-xs font-medium transition-colors cursor-pointer",
                           active
                             ? "bg-surface-2 text-ink"
                             : "text-ink-secondary hover:bg-surface-2/60 hover:text-ink"
                         )}
                       >
                         <span className="flex items-center gap-2">
-                          <Icon className="h-3.5 w-3.5 text-signal" />
+                          <Icon className="h-3.5 w-3.5 text-ink-muted" />
                           {opt.label}
                         </span>
                         {active && (
@@ -287,8 +233,59 @@ export function NavbarDock({
               </>
             )}
           </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="flex md:hidden h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface-1 text-ink-secondary hover:text-ink cursor-pointer"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-hairline bg-surface-1 px-4 py-4 space-y-1">
+          {navItems.map((item) => {
+            const isActive = activeRoute === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "flex h-10 items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors",
+                  isActive
+                    ? "bg-surface-2 text-ink"
+                    : "text-ink-secondary hover:bg-surface-2/60 hover:text-ink"
+                )}
+              >
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+          <div className="pt-2 mt-2 border-t border-hairline flex items-center justify-between px-3 py-1.5 text-xs text-ink-muted">
+            <span>{PROFILE.email}</span>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-medium text-ink"
+            >
+              <GitHubMark className="h-3.5 w-3.5" />
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

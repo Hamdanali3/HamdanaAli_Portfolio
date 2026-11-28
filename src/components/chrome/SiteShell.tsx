@@ -7,9 +7,7 @@ import {
   type ActiveRouteId,
   type ThemeChoice,
 } from "@/components/chrome/NavbarDock";
-import { ScrollProgressAndSpine } from "@/components/chrome/ScrollProgressAndSpine";
-import { CustomCursor } from "@/components/chrome/CustomCursor";
-import { ChapterTransitionHUD } from "@/components/navigation/ChapterTransitionHUD";
+import { EVENTS } from "@/content/events";
 
 const CommandPalette = dynamic(
   () =>
@@ -60,17 +58,14 @@ function getThemeServerSnapshot(): ThemeChoice {
 
 export function SiteShell({
   activeRoute = "/",
-  showSpine = false,
   children,
 }: {
   activeRoute?: ActiveRouteId;
   showSpine?: boolean;
   children: React.ReactNode;
 }) {
-  const [activeSection, setActiveSection] = useState("overview");
   const [commandOpen, setCommandOpen] = useState(false);
-
-  const hasEventsSection = true;
+  const hasEventsSection = EVENTS.length > 0;
 
   const themeChoice = useSyncExternalStore(
     subscribeTheme,
@@ -97,7 +92,6 @@ export function SiteShell({
     themeListeners.forEach((l) => l());
   }, []);
 
-  // Global Cmd+K / Ctrl+K + custom event trigger (`portfolio:open-command`)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -117,15 +111,7 @@ export function SiteShell({
 
   return (
     <>
-      <CustomCursor />
-      <ScrollProgressAndSpine
-        hasEventsSection={hasEventsSection}
-        showSpine={showSpine}
-        onSectionChange={setActiveSection}
-      />
-
       <NavbarDock
-        activeSection={activeSection}
         activeRoute={activeRoute}
         hasEventsSection={hasEventsSection}
         onOpenCommandPalette={() => setCommandOpen(true)}
@@ -133,16 +119,7 @@ export function SiteShell({
         onSelectTheme={handleSelectTheme}
       />
 
-      <div className="flex-1 flex flex-col animate-page-enter">
-        {children}
-      </div>
-
-      {showSpine && (
-        <ChapterTransitionHUD
-          activeSection={activeSection}
-          onSectionSelect={setActiveSection}
-        />
-      )}
+      <div className="flex-1 flex flex-col animate-page-enter">{children}</div>
 
       {commandOpen && (
         <CommandPalette

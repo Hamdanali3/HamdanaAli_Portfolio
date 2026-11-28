@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import {
-  Plus_Jakarta_Sans,
+  Inter,
   Instrument_Serif,
   JetBrains_Mono,
   Noto_Nastaliq_Urdu,
@@ -14,11 +14,10 @@ import {
 } from "@/lib/site";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -45,23 +44,22 @@ const notoNastaliqUrdu = Noto_Nastaliq_Urdu({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Hamdan Ali | Full-Stack Developer · AI-Powered Products",
+  title: "Hamdan Ali — Full-Stack & AI Product Engineer",
   description:
-    "Portfolio of Hamdan Ali: Full-Stack Developer building AI-powered web applications, Flutter mobile apps, and reliable backend APIs (Sentinel Chitral, GridPulse, UniSelection v2.0). BS Software Engineering at Air University Islamabad.",
+    "Portfolio of Hamdan Ali: Full-Stack & AI Product Engineer building production web platforms, mobile software, and resilient APIs (Sentinel Chitral, GridPulse, UniSelection v2.0, Edge-IIoTset PP-PSFE).",
   keywords: [
     "Hamdan Ali",
-    "Full-Stack Developer",
-    "AI-Powered Products",
+    "Full-Stack Engineer",
+    "AI Product Engineer",
     "Software Engineer",
-    "Next.js Developer",
+    "Next.js",
     "TypeScript",
     "Laravel 12",
-    "Flutter Developer",
+    "Flutter",
     "Sentinel Chitral",
     "GridPulse",
     "UniSelection",
     "Air University Islamabad",
-    "Pakistan Software Developer",
   ],
   authors: [{ name: "Hamdan Ali", url: "https://github.com/Hamdanali3" }],
   creator: "Hamdan Ali",
@@ -77,9 +75,9 @@ export const metadata: Metadata = {
     apple: "/apple-icon",
   },
   openGraph: {
-    title: "Hamdan Ali | Full-Stack Developer · AI-Powered Products",
+    title: "Hamdan Ali — Full-Stack & AI Product Engineer",
     description:
-      "Full-Stack Developer building AI-powered web platforms, Flutter mobile apps, and resilient cloud APIs, from Chitral hazard alerts to university admissions software.",
+      "Production web platforms, AI copilots, Flutter mobile software, and resilient cloud APIs built by Hamdan Ali.",
     url: absoluteUrl("/"),
     siteName: SITE_NAME,
     type: "website",
@@ -89,19 +87,19 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Hamdan Ali: Full-Stack Developer building AI-powered web and mobile products",
+        alt: "Hamdan Ali — Full-Stack & AI Product Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hamdan Ali | Full-Stack Developer · AI-Powered Products",
+    title: "Hamdan Ali — Full-Stack & AI Product Engineer",
     description:
-      "Full-Stack Developer building AI-powered web platforms, Flutter mobile apps, and resilient cloud APIs.",
+      "Production web platforms, AI copilots, Flutter mobile software, and resilient cloud APIs built by Hamdan Ali.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        alt: "Hamdan Ali: Full-Stack Developer building AI-powered web and mobile products",
+        alt: "Hamdan Ali — Full-Stack & AI Product Engineer",
       },
     ],
   },
@@ -118,7 +116,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${notoNastaliqUrdu.variable} h-full antialiased`}
+      className={`${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} ${notoNastaliqUrdu.variable} h-full antialiased`}
     >
       <head>
         <meta name="color-scheme" content="light dark" />
@@ -128,17 +126,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd) }}
         />
       </head>
-      <body className="min-h-full flex flex-col relative selection:bg-signal-fill selection:text-white">
+      <body className="min-h-full flex flex-col relative bg-canvas text-ink selection:bg-signal-fill selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-signal-fill focus:text-white focus:font-mono focus:text-xs"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-ink focus:text-canvas focus:font-mono focus:text-xs"
         >
           Skip to main content
         </a>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-[60] film-grain"
-        />
         {children}
       </body>
     </html>

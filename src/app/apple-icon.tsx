@@ -16,13 +16,13 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#08090b",
+          backgroundColor: "#09090b",
           borderRadius: "40px",
-          border: "4px solid #c22e06",
-          color: "#f3f2ee",
+          border: "3px solid rgba(255,255,255,0.16)",
+          color: "#fafafa",
           fontFamily: "sans-serif",
           fontSize: "76px",
-          fontWeight: 800,
+          fontWeight: 700,
           letterSpacing: "-0.04em",
         }}
       >

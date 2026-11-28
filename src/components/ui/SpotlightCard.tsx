@@ -6,18 +6,12 @@ import { cn } from "@/lib/utils";
 interface SpotlightCardProps {
   children: React.ReactNode;
   className?: string;
-  enableTilt?: boolean;
-  showFiducials?: boolean;
-  cursorLabel?: string;
   onClick?: () => void;
 }
 
 export function SpotlightCard({
   children,
   className,
-  enableTilt = false,
-  showFiducials = false,
-  cursorLabel,
   onClick,
 }: SpotlightCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -26,51 +20,39 @@ export function SpotlightCard({
     const el = cardRef.current;
     if (!el || e.pointerType !== "mouse") return;
     const rect = el.getBoundingClientRect();
-    const localX = e.clientX - rect.left;
-    const localY = e.clientY - rect.top;
-    el.style.setProperty("--spot-x", `${localX}px`);
-    el.style.setProperty("--spot-y", `${localY}px`);
-
-    if (enableTilt) {
-      const pctX = (localX / rect.width - 0.5) * 2;
-      const pctY = (localY / rect.height - 0.5) * 2;
-      el.style.transform = `perspective(1100px) rotateX(${(-pctY * 2.1).toFixed(2)}deg) rotateY(${(pctX * 2.1).toFixed(2)}deg)`;
-    }
+    el.style.setProperty("--spot-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--spot-y", `${e.clientY - rect.top}px`);
   };
 
   const handlePointerLeave = () => {
     const el = cardRef.current;
     if (!el) return;
-    el.style.setProperty("--spot-x", "-400px");
-    el.style.setProperty("--spot-y", "-400px");
-    if (enableTilt) {
-      el.style.transform = "";
-    }
+    el.style.setProperty("--spot-x", "-500px");
+    el.style.setProperty("--spot-y", "-500px");
   };
 
   return (
     <div
       ref={cardRef}
-      data-cursor-label={cursorLabel}
       onClick={onClick}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={{
-        ["--spot-x" as string]: "-400px",
-        ["--spot-y" as string]: "-400px",
+        ["--spot-x" as string]: "-500px",
+        ["--spot-y" as string]: "-500px",
       }}
       className={cn(
-        "group relative rounded-2xl border border-hairline bg-surface-1 transition-[border-color,background-color,transform] duration-200 ease-out",
+        "group relative rounded-2xl border border-hairline bg-surface-1 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-strong",
         className
       )}
     >
-      {/* Specular pointer-tracked border ring */}
+      {/* Subtle studio border illumination */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-px rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(340px circle at var(--spot-x) var(--spot-y), var(--border-strong), transparent 75%)",
+            "radial-gradient(360px circle at var(--spot-x) var(--spot-y), var(--border-strong), transparent 70%)",
           WebkitMask:
             "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
           WebkitMaskComposite: "xor",
@@ -79,32 +61,15 @@ export function SpotlightCard({
         }}
       />
 
-      {/* Ambient radial spotlight */}
+      {/* Soft ambient surface sheen */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         style={{
           background:
-            "radial-gradient(520px circle at var(--spot-x) var(--spot-y), rgba(255, 79, 31, 0.085), transparent 72%)",
+            "radial-gradient(480px circle at var(--spot-x) var(--spot-y), color-mix(in oklab, var(--accent-signal) 5%, transparent), transparent 70%)",
         }}
       />
-
-      {showFiducials && (
-        <div aria-hidden="true" className="pointer-events-none">
-          <span className="absolute top-2.5 left-3 font-mono text-[10px] text-ink-muted/60 select-none">
-            +
-          </span>
-          <span className="absolute top-2.5 right-3 font-mono text-[10px] text-ink-muted/60 select-none">
-            +
-          </span>
-          <span className="absolute bottom-2.5 left-3 font-mono text-[10px] text-ink-muted/60 select-none">
-            +
-          </span>
-          <span className="absolute bottom-2.5 right-3 font-mono text-[10px] text-ink-muted/60 select-none">
-            +
-          </span>
-        </div>
-      )}
 
       <div className="relative z-10 h-full">{children}</div>
     </div>

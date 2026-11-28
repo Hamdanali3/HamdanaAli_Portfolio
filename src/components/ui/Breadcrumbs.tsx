@@ -1,20 +1,20 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRight, Home } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { buildBreadcrumbJsonLd, type BreadcrumbItem } from "@/lib/site";
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   const jsonLd = buildBreadcrumbJsonLd(items);
 
   return (
-    <div className="mx-auto max-w-[1340px] px-4 sm:px-8 pt-6">
+    <div className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <nav
         aria-label="Breadcrumb"
-        className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-hairline bg-surface-1/85 px-4 py-2 font-mono text-[11px] text-ink-muted backdrop-blur-sm"
+        className="inline-flex flex-wrap items-center gap-1.5 text-xs text-ink-muted"
       >
         <ol className="flex flex-wrap items-center gap-1.5">
           {items.map((item, idx) => {
@@ -24,23 +24,22 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 {idx > 0 && (
                   <ChevronRight
                     aria-hidden="true"
-                    className="h-3 w-3 text-ink-muted/70 shrink-0"
+                    className="h-3.5 w-3.5 text-ink-muted/60 shrink-0"
                   />
                 )}
                 {isLast ? (
                   <span
                     aria-current="page"
-                    className="font-semibold text-signal truncate max-w-[260px] sm:max-w-none"
+                    className="font-medium text-ink truncate max-w-[260px] sm:max-w-none"
                   >
                     {item.name}
                   </span>
                 ) : (
                   <Link
                     href={item.path}
-                    className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink transition-colors"
+                    className="text-ink-muted hover:text-ink transition-colors"
                   >
-                    {idx === 0 && <Home className="h-3 w-3 text-signal" />}
-                    <span>{item.name}</span>
+                    {item.name}
                   </Link>
                 )}
               </li>

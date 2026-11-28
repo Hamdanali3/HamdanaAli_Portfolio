@@ -8,14 +8,14 @@ import { EVENTS } from "@/content/events";
 import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Tech Events, Webinars & Hackathons | Hamdan Ali",
+  title: "Events & Hackathons — Hamdan Ali",
   description:
     "Explore Hamdan Ali's archive of developer hackathons, technical webinars, and tech conferences.",
   alternates: {
     canonical: absoluteUrl("/field-notes"),
   },
   openGraph: {
-    title: "Tech Events, Webinars & Hackathons | Hamdan Ali",
+    title: "Events & Hackathons — Hamdan Ali",
     description:
       "Highlights, photography, and talk sessions from developer hackathons, technical webinars, and tech conferences.",
     url: absoluteUrl("/field-notes"),
@@ -26,19 +26,19 @@ export const metadata: Metadata = {
         url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Tech Events, Webinars & Hackathons by Hamdan Ali",
+        alt: "Events & Hackathons by Hamdan Ali",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tech Events, Webinars & Hackathons | Hamdan Ali",
+    title: "Events & Hackathons — Hamdan Ali",
     description:
       "Highlights, photography, and talk sessions from developer hackathons, technical webinars, and tech conferences.",
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        alt: "Tech Events, Webinars & Hackathons by Hamdan Ali",
+        alt: "Events & Hackathons by Hamdan Ali",
       },
     ],
   },
@@ -51,29 +51,24 @@ export default function FieldNotesPage() {
         <Breadcrumbs
           items={[
             { name: "Home", path: "/" },
-            { name: "Events & Hackathons", path: "/field-notes" },
+            { name: "Events", path: "/field-notes" },
           ]}
         />
 
-        <header className="mx-auto max-w-[1340px] px-4 sm:px-8 pt-8 pb-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-signal/25 bg-signal/10 px-3.5 py-1 text-xs font-mono font-medium text-signal shadow-sm backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" />
-            <span>CHAPTER 03 · TECH EVENTS, WEBINARS &amp; HACKATHONS</span>
-          </div>
-          <h1 className="mt-4 text-[clamp(2.2rem,4.6vw,4.1rem)] font-extrabold tracking-[-0.038em] leading-[1.03] text-ink">
-            Tech events, webinars &amp;{" "}
-            <span className="font-serif italic font-normal text-signal">
-              hackathons
-            </span>
-            .
+        <header className="mx-auto max-w-[1200px] px-4 sm:px-8 pt-8 pb-2">
+          <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
+            Events &amp; Hackathons
+          </p>
+          <h1 className="mt-2.5 text-[clamp(2rem,4.2vw,3.4rem)] font-semibold tracking-[-0.038em] leading-[1.06] text-ink">
+            Talks, webinars &amp; hackathons
           </h1>
           <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-ink-secondary">
-            Photographs, talk notes, and milestones from developer hackathons, technical
-            webinars, and tech meetups.
+            Photographs, talk notes, and milestones from developer hackathons,
+            technical webinars, and engineering meetups.
           </p>
         </header>
 
-        <FieldNotesGallery events={EVENTS} hideHeader />
+        <FieldNotesGallery events={EVENTS} hideHeader showEmptyState />
       </main>
       <ContactFooter hideContactSection />
     </SiteShell>

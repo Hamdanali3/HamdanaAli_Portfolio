@@ -2,16 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  Activity,
-  ArrowUpRight,
-  CheckCircle2,
-  Cpu,
-  Database,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import {
   CAPABILITIES,
   ENGINEERING_PRINCIPLES,
@@ -19,43 +10,16 @@ import {
   type CapabilityItem,
 } from "@/data/portfolio";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { RevealText } from "@/components/ui/RevealText";
 import { cn } from "@/lib/utils";
 
 type DomainFilter = "all" | CapabilityItem["domain"];
 
 const DOMAIN_FILTERS: { id: DomainFilter; label: string }[] = [
-  { id: "all", label: "All Layers (04)" },
-  { id: "fullstack", label: "Frontend & Backend" },
-  { id: "ai-products", label: "AI & LLM Copilots" },
-  { id: "data-devops", label: "Cloud, Push & CI/CD" },
-];
-
-const ARCHITECTURE_FLOW = [
-  {
-    layer: "LAYER 01 · CLIENT",
-    title: "Next.js & React 18",
-    detail: "MapLibre GL · Recharts · PWA",
-    icon: Layers,
-  },
-  {
-    layer: "LAYER 02 · API & AUTH",
-    title: "Laravel 12 & FastAPI",
-    detail: "3-Role RBAC · HTTP-Only Cookies",
-    icon: ShieldCheck,
-  },
-  {
-    layer: "LAYER 03 · AI ENGINE",
-    title: "Groq LLM Copilots",
-    detail: "SQL PulseBot · Hazard Safety AI",
-    icon: Sparkles,
-  },
-  {
-    layer: "LAYER 04 · DATA & PUSH",
-    title: "Postgres & Firestore",
-    detail: "500-Token FCM · Docker CI",
-    icon: Database,
-  },
+  { id: "all", label: "All Domains" },
+  { id: "frontend", label: "Web UI" },
+  { id: "backend", label: "APIs & Auth" },
+  { id: "ai", label: "AI & ML" },
+  { id: "mobile-data", label: "Mobile & Cloud" },
 ];
 
 export function ArchitectureBento({
@@ -76,47 +40,35 @@ export function ArchitectureBento({
     <section
       id="architecture"
       aria-labelledby={hideHeader ? undefined : "architecture-heading"}
-      aria-label={
-        hideHeader ? "Visual System Architecture and Stack" : undefined
-      }
-      className="relative border-b border-hairline py-14 sm:py-20"
+      aria-label={hideHeader ? "Capabilities and Engineering Principles" : undefined}
+      className="relative border-b border-hairline py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-[1340px] px-4 sm:px-8 space-y-10">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-8 space-y-12">
         {/* Header + Filter Pills */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-hairline pb-7">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           {!hideHeader ? (
-            <div className="space-y-2.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-signal/25 bg-signal/10 px-3.5 py-1 text-xs font-mono font-medium text-signal shadow-sm backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-signal animate-pulse" />
-                <span>CHAPTER 04 · VISUAL ARCHITECTURE &amp; TECH STACK</span>
-              </div>
+            <div className="space-y-2">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal">
+                Capabilities &amp; Stack
+              </p>
               <h2
                 id="architecture-heading"
-                className="text-[clamp(2rem,4vw,3.35rem)] font-extrabold tracking-[-0.035em] leading-[1.04] text-ink"
+                className="text-[clamp(1.85rem,3.6vw,2.85rem)] font-semibold tracking-[-0.035em] leading-[1.1] text-ink"
               >
-                <RevealText text="Full-stack &" as="span" />{" "}
-                <span className="font-serif italic font-normal text-signal">
-                  AI architecture
-                </span>{" "}
-                <RevealText text="at a glance." as="span" delay={0.05} />
+                Proof-backed engineering stack
               </h2>
             </div>
           ) : (
-            <div className="space-y-1">
-              <div className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
-                SYSTEM ARCHITECTURE LAYERS
-              </div>
-              <p className="text-xs text-ink-secondary">
-                Visual stack breakdown mapped directly to Sentinel Chitral and
-                GridPulse.
-              </p>
-            </div>
+            <p className="text-sm text-ink-secondary">
+              Filter capabilities by layer — every tool links directly to a
+              shipped repository.
+            </p>
           )}
 
           <div
             role="tablist"
-            aria-label="Filter stack by architecture layer"
-            className="flex flex-wrap gap-1.5 rounded-2xl border border-hairline bg-surface-1 p-1.5"
+            aria-label="Filter capabilities by domain"
+            className="inline-flex flex-wrap gap-1 rounded-xl border border-hairline bg-surface-2/60 p-1 w-fit"
           >
             {DOMAIN_FILTERS.map((tab) => {
               const active = filter === tab.id;
@@ -128,118 +80,60 @@ export function ArchitectureBento({
                   type="button"
                   onClick={() => setFilter(tab.id)}
                   className={cn(
-                    "relative min-h-10 rounded-xl px-3.5 py-2 font-mono text-[11px] transition-colors cursor-pointer",
+                    "h-8 rounded-lg px-3 text-xs font-medium transition-colors cursor-pointer",
                     active
-                      ? "bg-signal-fill text-white font-semibold"
+                      ? "bg-surface-1 text-ink shadow-2xs"
                       : "text-ink-secondary hover:text-ink"
                   )}
                 >
-                  <span className="relative z-10">{tab.label}</span>
+                  {tab.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Visual End-to-End System Topology Diagram */}
-        <div className="rounded-2xl border border-hairline bg-surface-1/80 p-5 sm:p-6 backdrop-blur-md">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-muted">
-            <span className="flex items-center gap-2 text-signal font-semibold">
-              <Cpu className="h-4 w-4" />
-              <span>END-TO-END PRODUCTION REQUEST TOPOLOGY</span>
-            </span>
-            <span className="text-telemetry">VERIFIED IN SENTINEL &amp; GRIDPULSE</span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {ARCHITECTURE_FLOW.map((node, idx) => {
-              const Icon = node.icon;
-              return (
-                <div
-                  key={node.layer}
-                  className="relative flex items-center justify-between rounded-xl border border-hairline bg-canvas/90 p-4"
-                >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-2 font-mono text-[10px] font-bold text-signal">
-                      <Icon className="h-3.5 w-3.5 shrink-0" />
-                      <span>{node.layer}</span>
-                    </div>
-                    <div className="text-sm font-bold text-ink truncate">
-                      {node.title}
-                    </div>
-                    <div className="font-mono text-[11px] text-ink-muted truncate">
-                      {node.detail}
-                    </div>
-                  </div>
-                  {idx < ARCHITECTURE_FLOW.length - 1 && (
-                    <span
-                      aria-hidden="true"
-                      className="hidden lg:inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-hairline bg-surface-2 font-mono text-xs text-signal"
-                    >
-                      ➔
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 4 Visual Stack Radar Cards with Signal Bars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* 2x2 Clean Studio Capability Cards (No Arbitrary Percentage Bars) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {visibleCapabilities.map((cap) => (
             <SpotlightCard
               key={cap.name}
-              className="p-6 flex flex-col justify-between space-y-5"
+              className="p-6 sm:p-7 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-telemetry flex items-center gap-1.5 font-semibold">
-                    <Activity className="h-3.5 w-3.5" />
-                    PRODUCTION TELEMETRY
-                  </span>
-                  <span className="rounded-full border border-hairline bg-surface-2 px-2.5 py-0.5 font-mono text-[10px] uppercase text-ink-muted">
-                    {cap.domain}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-ink">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-lg font-semibold tracking-tight text-ink">
                     {cap.name}
                   </h3>
-                  <p className="mt-1 text-xs text-ink-secondary">
-                    {cap.roleSummary}
-                  </p>
+                  <span className="rounded-md border border-hairline bg-surface-2 px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {cap.domainLabel}
+                  </span>
                 </div>
 
-                {/* Visual Tool Signal Meters */}
-                <div className="space-y-3 pt-1">
-                  {cap.visualTools.map((tool) => (
-                    <div key={tool.name} className="space-y-1.5">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-ink">
-                          {tool.name}
-                        </span>
-                        <span className="font-mono text-[11px] text-ink-muted">
-                          {tool.metric}
-                        </span>
-                      </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-surface-2">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-signal to-champagne"
-                          style={{ width: `${tool.level}%` }}
-                        />
-                      </div>
+                <p className="text-sm leading-relaxed text-ink-secondary">
+                  {cap.roleSummary}
+                </p>
+
+                <div className="divide-y divide-hairline rounded-xl border border-hairline bg-surface-2/40">
+                  {cap.tools.map((tool) => (
+                    <div
+                      key={tool.name}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 px-3.5 py-2.5"
+                    >
+                      <span className="text-xs font-semibold text-ink">
+                        {tool.name}
+                      </span>
+                      <span className="text-xs text-ink-muted">
+                        {tool.detail}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="border-t border-hairline pt-3.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
-                  SHIPPED IN:
-                </span>
-                <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
+                <span className="text-xs text-ink-muted">Shipped in</span>
+                <div className="flex flex-wrap gap-1.5">
                   {cap.provenByProjectIds.map((pid) => {
                     const proj = projectMap.get(pid);
                     if (!proj) return null;
@@ -247,11 +141,11 @@ export function ArchitectureBento({
                       <Link
                         key={pid}
                         href={`/work/${pid}`}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 py-1 font-mono text-[11px] font-medium text-ink hover:border-signal hover:text-signal transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface-2/60 px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-strong hover:text-signal"
                       >
                         <CheckCircle2 className="h-3 w-3 text-telemetry" />
                         <span>{proj.title}</span>
-                        <ArrowUpRight className="h-3 w-3" />
+                        <ArrowUpRight className="h-3 w-3 text-ink-muted" />
                       </Link>
                     );
                   })}
@@ -261,31 +155,31 @@ export function ArchitectureBento({
           ))}
         </div>
 
-        {/* Compact 3-Column Engineering Standards Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* 3 Core Engineering Principles */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
           {ENGINEERING_PRINCIPLES.map((p) => (
             <div
               key={p.number}
-              className="flex flex-col justify-between rounded-2xl border border-hairline bg-surface-1/75 p-5"
+              className="rounded-2xl border border-hairline bg-surface-2/40 p-6 space-y-2.5"
             >
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em]">
-                  <span className="text-signal font-bold">
-                    STANDARD {p.number}
-                  </span>
-                  <Link
-                    href={`/work/${p.projectId}`}
-                    className="text-champagne hover:text-signal inline-flex items-center gap-1"
-                  >
-                    <span>{p.source}</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </Link>
-                </div>
-                <h3 className="text-sm font-bold text-ink">{p.title}</h3>
-                <p className="text-xs leading-relaxed text-ink-secondary">
-                  {p.description}
-                </p>
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-mono font-medium text-ink-muted">
+                  Principle {p.number}
+                </span>
+                <Link
+                  href={`/work/${p.projectId}`}
+                  className="inline-flex items-center gap-1 font-medium text-signal hover:underline underline-offset-4"
+                >
+                  <span>{p.source}</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
               </div>
+              <h3 className="text-base font-semibold tracking-tight text-ink">
+                {p.title}
+              </h3>
+              <p className="text-xs sm:text-[13px] leading-relaxed text-ink-secondary">
+                {p.description}
+              </p>
             </div>
           ))}
         </div>
